@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="active">
+        <div class="login-box">
+            <h2>Welcome to Kanban</h2>
+            <div class="auth-tabs">
+                <button id="tab-login" class="active">Login</button>
+                <button id="tab-signup">Sign Up</button>
+            </div>
+            <form id="auth-form">
+                <input type="text" id="auth-name" placeholder="Your Name" style="display: none;">
+                <input type="email" id="auth-email" placeholder="Email Address" required>
+                <input type="password" id="auth-password" placeholder="Password" required>
+                <p id="auth-error" class="error-msg"></p>
+                <button type="submit" id="auth-submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <main id="main-app" class="hidden">
+        <nav>
+            <div class="left">
+                <h1 id="user-greeting">Kanban Board</h1>
+            </div>
+            <div class="right">
+                <input type="text" id="search-bar" placeholder="Search tasks or tags..." style="padding: 8px 12px; border-radius: 6px; border: none; outline: none; font-size: 0.9rem; width: 180px;">
+                <button id="theme-btn">Toggle Theme</button>
+                <button id="history-btn">View History</button> 
+                <button class="new-task">Add New Task</button>
+                <button id="logout-btn" style="background-color: var(--danger);">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-bar">
+            <div class="progress-info">
+                <span id="progress-text">0% Work Completed</span>
+                <span id="task-stats">0/0 Tasks Done</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+        
+        <section>
+            <div class="column todo" id="todo-col">
+                <div class="top"><button>To Do</button><h3>0</h3></div>
+                <div class="task-container"></div>
+            </div>
+            
+            <div class="column progress" id="progress-col">
+                <div class="top"><button>In Progress</button><h3>0</h3></div>
+                <div class="task-container"></div>
+            </div>
+            
+            <div class="column done" id="done-col">
+                <div class="top"><button>Done</button><h3>0</h3></div>
+                <div class="task-container"></div>
+            </div>
+        </section>
+        
+        <div class="quote-container">
+            <p id="motivational-quote"></p>
+        </div>
+    </main>
+
+    <div class="modal" id="add-task-modal">
+        <div class="bg"></div>
+        <div class="center">
+            <h2>Create New Task</h2>
+            <input class="task-title" type="text" placeholder="Enter task title">
+            <textarea class="task-description" placeholder="Enter task description"></textarea>
+            
+            <div style="display: flex; gap: 10px; margin-top: 5px;">
+                <input class="task-tag" type="text" placeholder="Tag (e.g., Promotion, Assignment)" style="flex: 1;">
+                <input class="task-due-date" type="date" style="flex: 1;">
+            </div>
+            
+            <input class="task-subtasks" type="text" placeholder="Subtasks (comma separated e.g., Plan, Post, Email)">
+            <button class="add-task-btn">Add Task</button>
+        </div>
+    </div>
+
+    <div class="modal" id="history-modal">
+        <div class="bg" id="history-bg"></div>
+        <div class="center" style="max-height: 80vh; overflow-y: auto; width: 90%; max-width: 600px;">
+            <h2>Task History & Backups</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 15px;">Tasks deleted from your board are securely saved here.</p>
+            <div id="history-container" style="display: flex; flex-direction: column; gap: 15px;"></div>
+            <button class="add-task-btn" id="close-history-btn" style="background-color: var(--danger); margin-top: 20px;">Close History</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
